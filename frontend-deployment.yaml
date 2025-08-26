@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mis-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mis-frontend
+  template:
+    metadata:
+      labels:
+        app: mis-frontend
+    spec:
+      containers:
+      - name: mis-frontend
+        image: university_mis_project-frontend
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80

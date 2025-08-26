@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mis-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mis-backend
+  template:
+    metadata:
+      labels:
+        app: mis-backend
+    spec:
+      containers:
+      - name: mis-backend
+        image: university_mis_project-app:latest
+        # Use local image if present
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DB_HOST
+          value: db
+        - name: DB_USER
+          value: root
+        - name: DB_PASSWORD
+          value: root
+        - name: DB_NAME
+          value: university_mis
+        - name: JWT_SECRET
+          value: supersecretjwtkey
+        - name: PORT
+          value: "5000"
+

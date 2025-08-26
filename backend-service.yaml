@@ -1,0 +1,14 @@
+# backend-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: mis-backend-service
+spec:
+  type: NodePort
+  selector:
+    app: mis-backend
+  ports:
+    - protocol: TCP
+      port: 5000        # Container port
+      targetPort: 5000
+      nodePort: 30001   # External VM port
